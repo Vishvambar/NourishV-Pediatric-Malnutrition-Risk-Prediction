@@ -13,7 +13,32 @@ Most importantly, the pipeline **compiles the trained decision trees into a pure
 
 ## 🗺️ The ML Pipeline
 
-![NourishV ML Pipeline](ml_pipeline_diagram.png)
+```mermaid
+flowchart LR
+    subgraph Python Environment
+        A[Preprocessing & SMOTE] --> B(XGBoost Training)
+        B --> C[Optimal Threshold\nSelection]
+        B --> D[Evaluation\nROC/PR AUC]
+        C --> E([JSON Model Export])
+    end
+
+    subgraph Flutter / Dart
+        E --> F((Local JSON\nParsing))
+        G[Offline Patient\nData] --> F
+        F --> H{Tree Traversal\n& Sigmoid}
+        H --> I(((HIGH / LOW\nRisk Warning)))
+    end
+
+    classDef python fill:#f3e5f5,stroke:#8e24aa,stroke-width:2px;
+    classDef export fill:#e3f2fd,stroke:#1e88e5,stroke-width:2px;
+    classDef dart fill:#e8f5e9,stroke:#43a047,stroke-width:2px;
+    classDef alert fill:#ffebee,stroke:#e53935,stroke-width:2px,color:#d32f2f,font-weight:bold;
+
+    class B python;
+    class E export;
+    class H dart;
+    class I alert;
+```
 
 1. **Synthetic Data Generation**: Simulates 15,000 highly correlated clinical profiles using NFHS-5 baselines and injected clinical anomalies/overrides.
 2. **Preprocessing**: Label encoding, Train/Val/Test splits (70/15/15), and SMOTE oversampling.
