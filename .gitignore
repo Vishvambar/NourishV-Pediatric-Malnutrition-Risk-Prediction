@@ -1,0 +1,24 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Generated Artifacts (User will generate these when running the script)
+*.pkl
+malnutrition_synthetic_dataset.csv
+malnutrition_model_report.png
+mobile_test_cases.json
+
+# If you want to commit the generated model for the mobile devs, comment these out:
+# malnutrition_xgb_model.json
+# xgboost_mobile_model.json

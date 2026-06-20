@@ -69,6 +69,26 @@ The model is trained on a robust feature space spanning four critical pillars di
 | **Child Feeding & Diet** | Exclusive breastfeeding, feeding frequency, bottle feeding, diet diversity score (7 groups), junk food, protein intake |
 | **WASH & Socio-Economics** | Water source/treatment, sanitation type, open defecation, handwashing, income, family size, recent diarrhea/fever, parasite infections |
 
+## 📂 Project Structure
+```text
+.
+├── MalnutritionRiskPrediction.py     # Main ML Pipeline Script
+├── MalnutritionRiskPrediction.ipynb  # Jupyter Notebook Version
+├── .gitignore                        # Standard Python/Data gitignore
+├── README.md                         # Documentation
+├── ml_pipeline_diagram.png           # Flowchart Image
+├── docs/                             # Additional Articles & Posts
+│   ├── GITHUB_POST.md
+│   └── LINKEDIN_POST.md
+├── tests/                            # Specific Scenario Tests
+│   ├── run_test_rural.py             # 5 Rural Test Cases
+│   ├── run_test_urban.py             # 5 Urban Test Cases
+│   ├── run_test_mid_scale.py         # Mid-Risk Margin Tests
+│   └── run_test_7.py                 # Isolated specific test
+└── utils/
+    └── find_mid_risk_cases.py        # Helper to brute-force specific probabilities
+```
+
 ---
 
 ## 🚀 Getting Started
@@ -96,10 +116,10 @@ The repository includes isolated scripts to test exactly how the model behaves u
 
 ```bash
 # Tests 5 nuanced Rural scenarios (Resilient Mother, Teenage Risk, etc.)
-python run_test_rural.py
+python tests/run_test_rural.py
 
 # Tests 5 nuanced Urban scenarios (Urban Illusion, Infection Spiral, etc.)
-python run_test_urban.py
+python tests/run_test_urban.py
 ```
 
 ---
